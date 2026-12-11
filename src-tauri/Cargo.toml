@@ -1,0 +1,27 @@
+[package]
+name = "mo"
+version = "0.2.0"
+description = "Native markdown workspace for mo"
+authors = ["mo contributors"]
+edition = "2021"
+
+[lib]
+name = "mo_native_v2_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.5.2", features = [] }
+
+[dependencies]
+base64 = "0.22.1"
+markdown2pdf = { version = "1.5.0", features = ["svg"] }
+notify = "9.0.0-rc.4"
+percent-encoding = "2.3.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tauri = { version = "2.11.2", features = [] }
+tauri-plugin-dialog = "2.7.1"
+walkdir = "2.5.0"
+
+[dev-dependencies]
+tempfile = "3.23.0"

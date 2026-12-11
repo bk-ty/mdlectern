@@ -1,0 +1,55 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- App background: deep charcoal, subtle vertical gradient -->
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3C4049"/>
+      <stop offset="0.55" stop-color="#23252B"/>
+      <stop offset="1" stop-color="#15161A"/>
+    </linearGradient>
+
+    <!-- Accent gradient for the MD mark: teal -> violet -->
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3DEBCB"/>
+      <stop offset="1" stop-color="#7C5CFF"/>
+    </linearGradient>
+
+    <!-- Glassy top sheen -->
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Glow for the accent mark -->
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background tile (no border) -->
+  <rect width="512" height="512" rx="114" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="114" fill="url(#sheen)"/>
+
+  <!-- Big, bold Markdown mark - fills the tile, glowing -->
+  <g filter="url(#glow)">
+    <g fill="url(#accent)">
+      <!-- M -->
+      <path d="M84 150
+               h58
+               l54 70 54-70 h58
+               v212
+               h-58 v-118
+               l-54 70 -54-70
+               v118 h-58 z"/>
+      <!-- down arrow -->
+      <path d="M386 150
+               v96
+               h-46
+               l70 96 70-96 h-46
+               v-96 z"/>
+    </g>
+  </g>
+</svg>
